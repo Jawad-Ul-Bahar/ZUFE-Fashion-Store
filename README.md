@@ -184,7 +184,7 @@ Jawad Ul Bahar — [GitHub](https://github.com/Jawad-Ul-Bahar)
 
 ## Demo
 
-🎬 **Demo video:** [zufe-demo-v2.mp4](zufe-demo-v2.mp4)
+🎬 **Demo video:** [zufe-demo-2x.mp4](zufe-demo-2x.mp4)
 
 ## Screenshots
 

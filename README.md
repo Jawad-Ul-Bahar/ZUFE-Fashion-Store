@@ -181,3 +181,22 @@ run.bat                Windows one-click local run
 ## Author
 
 Jawad Ul Bahar — [GitHub](https://github.com/Jawad-Ul-Bahar)
+
+## Demo
+
+🎬 **Demo video:** [zufe-demo.mp4](zufe-demo.mp4)
+
+## Screenshots
+
+| Home | Shop |
+|---|---|
+| ![ZUFÉ home](screenshots/01-home.png) | ![ZUFÉ shop](screenshots/02-shop.png) |
+| ![Product detail](screenshots/03-product-detail.png) | ![AI assistant — live price](screenshots/04-assistant-live-price.png) |
+| ![AI assistant — delivery](screenshots/05-assistant-delivery.png) | ![Cart](screenshots/06-cart.png) |
+| ![Admin login](screenshots/07-admin-login.png) | |
+
+
+
+
+
+

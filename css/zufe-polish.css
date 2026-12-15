@@ -1,0 +1,259 @@
+/* ZUFÉ storefront polish + shopping assistant.
+   Loaded after the template styles so the store keeps its identity
+   (deep purple #321961 / plum gradient) with a cleaner, modern finish. */
+
+:root {
+    --zufe-ink: #211342;
+    --zufe-purple: #321961;
+    --zufe-plum: #814870;
+    --zufe-gold: #c9a24b;
+    --zufe-soft: #f7f4fb;
+    --zufe-radius: 16px;
+    --zufe-shadow: 0 14px 34px rgba(33, 19, 66, 0.14);
+}
+
+html { scroll-behavior: smooth; }
+body {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    color: #2b2438;
+}
+::selection { background: var(--zufe-purple); color: #fff; }
+
+/* Header */
+.container-menu-desktop {
+    border-bottom: 1px solid rgba(50, 25, 97, 0.08);
+    box-shadow: 0 6px 24px rgba(33, 19, 66, 0.08) !important;
+}
+.main-menu > li > a {
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    position: relative;
+    padding-bottom: 4px;
+}
+.main-menu > li > a::after {
+    content: "";
+    position: absolute;
+    left: 0; bottom: 0;
+    width: 0; height: 2px;
+    background: linear-gradient(90deg, var(--zufe-purple), var(--zufe-plum));
+    transition: width 0.25s ease;
+}
+.main-menu > li > a:hover::after { width: 100%; }
+.main-menu > li > a:hover { color: var(--zufe-purple) !important; }
+.sub-menu { border-radius: 0 0 12px 12px; box-shadow: var(--zufe-shadow); overflow: hidden; }
+
+/* Hero */
+.item-slick1 .ltext-201 {
+    text-shadow: 0 2px 18px rgba(255, 255, 255, 0.65);
+    letter-spacing: 0.01em;
+}
+.item-slick1 .stext-101,
+.hov-btn1, .hov-btn2, .hov-btn3 {
+    border-radius: 999px !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+.hov-btn1:hover, .hov-btn2:hover, .hov-btn3:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(50, 25, 97, 0.28);
+}
+
+/* Section headings */
+.ltext-103, .ltext-105, .ltext-201 { color: var(--zufe-ink); }
+
+/* Product cards */
+.block2 {
+    background: #fff;
+    border: 1px solid rgba(50, 25, 97, 0.07);
+    border-radius: var(--zufe-radius);
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.block2:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--zufe-shadow);
+}
+.block2-pic { border-radius: var(--zufe-radius) var(--zufe-radius) 0 0; }
+.block2-pic img { transition: transform 0.45s ease; }
+.block2:hover .block2-pic img { transform: scale(1.045); }
+.block2-txt { padding: 16px 18px 20px; }
+.block2-txt .stext-104 { font-weight: 600; color: var(--zufe-ink); }
+.block2-txt .stext-105 { color: var(--zufe-purple); font-weight: 700; }
+.block2-btn { border-radius: 999px !important; }
+
+/* Category banner cards */
+.block1 {
+    border-radius: var(--zufe-radius);
+    overflow: hidden;
+    box-shadow: 0 10px 26px rgba(33, 19, 66, 0.10);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.block1:hover { transform: translateY(-4px); box-shadow: var(--zufe-shadow); }
+
+/* Search + forms */
+.search-container, .search-form { border-radius: 999px; }
+.search-input {
+    border-radius: 999px !important;
+    border: 1px solid rgba(50, 25, 97, 0.18) !important;
+    padding-left: 20px !important;
+}
+.search-input:focus, .input1:focus, input:focus, select:focus, textarea:focus {
+    outline: 2px solid rgba(50, 25, 97, 0.35);
+    outline-offset: 1px;
+    border-color: var(--zufe-purple) !important;
+}
+.search-button { border-radius: 999px !important; background: var(--zufe-purple) !important; }
+
+/* Cart / tables */
+.table-shopping-cart, .wrap-table-shopping-cart { border-radius: var(--zufe-radius); overflow: hidden; }
+.bor10, .bor12, .bor13 { border-radius: var(--zufe-radius) !important; }
+
+/* Footer */
+footer .hov-cl1:hover { color: var(--zufe-gold) !important; }
+
+/* ---------- ZUFÉ shopping assistant ---------- */
+.zufe-assistant-btn {
+    position: fixed;
+    right: 22px; bottom: 22px;
+    z-index: 1200;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    border: 0;
+    cursor: pointer;
+    color: #fff;
+    font: 600 15px/1 "Poppins", "Segoe UI", system-ui, sans-serif;
+    letter-spacing: 0.02em;
+    padding: 15px 22px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--zufe-ink) 0%, var(--zufe-purple) 55%, var(--zufe-plum) 100%);
+    box-shadow: 0 16px 34px rgba(33, 19, 66, 0.35);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.zufe-assistant-btn:hover { transform: translateY(-2px); box-shadow: 0 20px 40px rgba(33, 19, 66, 0.42); }
+.zufe-assistant-btn .zufe-dot {
+    width: 9px; height: 9px; border-radius: 50%;
+    background: #7ee2a8;
+    box-shadow: 0 0 0 4px rgba(126, 226, 168, 0.25);
+}
+.zufe-assistant-panel {
+    position: fixed;
+    right: 22px; bottom: 88px;
+    z-index: 1200;
+    width: min(390px, calc(100vw - 32px));
+    height: min(560px, calc(100vh - 120px));
+    display: none;
+    flex-direction: column;
+    background: #fff;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 28px 64px rgba(33, 19, 66, 0.35);
+    border: 1px solid rgba(50, 25, 97, 0.10);
+    font-family: "Poppins", "Segoe UI", system-ui, sans-serif;
+}
+.zufe-assistant-panel.open { display: flex; animation: zufe-rise 0.22s ease; }
+@keyframes zufe-rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.zufe-assistant-head {
+    background: linear-gradient(135deg, var(--zufe-ink) 0%, var(--zufe-purple) 55%, var(--zufe-plum) 100%);
+    color: #fff;
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.zufe-assistant-head h3 { margin: 0; font-size: 18px; font-weight: 700; letter-spacing: 0.03em; color: #fff; }
+.zufe-assistant-head p { margin: 3px 0 0; font-size: 12.5px; opacity: 0.88; }
+.zufe-assistant-close {
+    background: rgba(255, 255, 255, 0.16);
+    border: 0; color: #fff;
+    width: 32px; height: 32px; border-radius: 50%;
+    font-size: 17px; cursor: pointer; line-height: 1;
+}
+.zufe-assistant-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+    background: var(--zufe-soft);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.zufe-msg {
+    max-width: 88%;
+    padding: 11px 14px;
+    border-radius: 16px;
+    font-size: 14px;
+    line-height: 1.55;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+.zufe-msg.bot {
+    align-self: flex-start;
+    background: #fff;
+    color: #2b2438;
+    border: 1px solid rgba(50, 25, 97, 0.08);
+    border-bottom-left-radius: 5px;
+    box-shadow: 0 4px 14px rgba(33, 19, 66, 0.06);
+}
+.zufe-msg.user {
+    align-self: flex-end;
+    background: linear-gradient(135deg, var(--zufe-purple), var(--zufe-plum));
+    color: #fff;
+    border-bottom-right-radius: 5px;
+}
+.zufe-msg.typing { color: #8a7fa3; font-style: italic; }
+.zufe-cards { display: flex; flex-direction: column; gap: 8px; align-self: stretch; }
+.zufe-card {
+    display: flex; gap: 12px; align-items: center;
+    background: #fff;
+    border: 1px solid rgba(50, 25, 97, 0.10);
+    border-radius: 14px;
+    padding: 9px 12px;
+    text-decoration: none !important;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.zufe-card:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(33, 19, 66, 0.12); }
+.zufe-card img { width: 52px; height: 52px; object-fit: cover; border-radius: 10px; background: var(--zufe-soft); }
+.zufe-card .zufe-card-name { font-size: 14px; font-weight: 600; color: var(--zufe-ink); }
+.zufe-card .zufe-card-meta { font-size: 12.5px; color: #6f6486; }
+.zufe-card .zufe-card-price { margin-left: auto; font-weight: 700; color: var(--zufe-purple); white-space: nowrap; }
+.zufe-links, .zufe-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.zufe-links a, .zufe-chips button {
+    font-size: 12.5px; font-weight: 600;
+    color: var(--zufe-purple);
+    background: #fff;
+    border: 1px solid rgba(50, 25, 97, 0.28);
+    border-radius: 999px;
+    padding: 6px 12px;
+    text-decoration: none !important;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+.zufe-links a:hover, .zufe-chips button:hover { background: var(--zufe-purple); color: #fff; }
+.zufe-assistant-form {
+    display: flex; gap: 8px;
+    padding: 12px;
+    background: #fff;
+    border-top: 1px solid rgba(50, 25, 97, 0.08);
+}
+.zufe-assistant-form input {
+    flex: 1;
+    border: 1px solid rgba(50, 25, 97, 0.20);
+    border-radius: 999px;
+    padding: 11px 16px;
+    font-size: 14px;
+    min-width: 0;
+}
+.zufe-assistant-form button {
+    border: 0; cursor: pointer;
+    color: #fff; font-weight: 600; font-size: 14px;
+    padding: 11px 18px; border-radius: 999px;
+    background: linear-gradient(135deg, var(--zufe-purple), var(--zufe-plum));
+}
+@media (max-width: 575px) {
+    .zufe-assistant-btn { right: 14px; bottom: 14px; padding: 13px 18px; }
+    .zufe-assistant-panel { right: 14px; bottom: 76px; }
+}

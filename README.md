@@ -1,373 +1,183 @@
-# 🛍️ ZUFÉ - Modern E-commerce Platform
+Jawad Ul Bahar | Full-Stack AI Developer | Python • React • AI Automation | SQL & MongoDB
 
-<div align="center">
+# ZUFÉ — Fashion E-commerce Store
 
-![PHP](https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-005C84?style=for-the-badge&logo=mysql&logoColor=white)
+ZUFÉ is a PHP/MySQL fashion store with a customer storefront, an admin panel,
+and a built-in shopping assistant that answers from live store data. Shoppers
+can browse collections, open product pages with size/colour options, use the
+cart and wishlist, place orders, track them, and ask the assistant about
+prices, delivery charges and returns without leaving the page.
+
+![PHP](https://img.shields.io/badge/PHP-8.2%2B-777BB4?style=for-the-badge&logo=php&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL%20%2F%20MariaDB-005C84?style=for-the-badge&logo=mysql&logoColor=white)
 ![Bootstrap](https://img.shields.io/badge/Bootstrap-563D7C?style=for-the-badge&logo=bootstrap&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
 
-**A complete, feature-rich e-commerce solution built with PHP and MySQL**
+## What is inside
 
-[🚀 Live Demo](#) • [📖 Documentation](#features) • [🛠️ Installation](#installation) • [📱 Screenshots](#screenshots)
+**Storefront**
 
-</div>
+- Home page with seasonal hero slider, category banners and product showcase
+- Shop page with category filtering and product search
+- Product detail pages with front/back images per colour, size and colour
+  selection, ratings, and add-to-cart
+- Cart with per-area delivery charges, product tax and order submission
+- Wishlist, account registration/login, order history and order tracking
+- About, contact, FAQs, shipping and returns pages
+- Responsive layout with a polished ZUFÉ purple/plum identity
 
----
+**ZUFÉ shopping assistant**
 
-## 📋 Table of Contents
+- Floating "Ask ZUFÉ" chat on storefront pages (`js/zufe-assistant.js`)
+- Answers from the **live database**: product prices, stock, sizes, colours,
+  collections and per-area delivery charges (`chatbot.php`, `chatbot_lib.php`)
+- Store policies from the published pages: 1–2 business-day processing and
+  14-day returns/exchanges in original condition and packaging
+- Product cards in chat link straight to the product page
+- Honest fallback: when the store data does not cover a question, the
+  assistant says so and points to support instead of inventing an answer
+- No paid API or API key is required; matching is rule-based retrieval over
+  the store catalogue
 
-- [✨ Features](#-features)
-- [🎯 Project Overview](#-project-overview)
-- [🛠️ Installation](#️-installation)
-- [📱 Screenshots](#-screenshots)
-- [🏗️ Project Structure](#️-project-structure)
-- [💾 Database Schema](#-database-schema)
-- [🔧 Configuration](#-configuration)
-- [👥 User Roles](#-user-roles)
-- [📚 API Endpoints](#-api-endpoints)
-- [🎨 Customization](#-customization)
-- [🚀 Deployment](#-deployment)
-- [🤝 Contributing](#-contributing)
-- [📄 License](#-license)
+**Admin panel** (`adminpanel3/`)
 
----
+- Dashboard, product and category management (add/edit with images)
+- Order management, completed/deleted orders and sales reports
+- Delivery-area and charge management (these values feed the assistant)
 
-## ✨ Features
+## Tech stack
 
-### 🛒 **Customer Features**
-- **🏠 Modern Homepage** - Responsive slider with product showcases
-- **🔍 Advanced Product Search** - Search by name, category, or keywords
-- **📱 Product Catalog** - Browse products by categories with filtering
-- **🛍️ Shopping Cart** - Add/remove items with quantity management
-- **❤️ Wishlist System** - Save favorite products for later
-- **⭐ Product Ratings** - 5-star rating system with reviews
-- **🎨 Color & Size Selection** - Dynamic product variants
-- **📦 Order Management** - Track orders and view order history
-- **💳 Checkout Process** - Complete order placement with delivery options
-- **👤 User Authentication** - Secure login/registration system
-- **📧 Contact Form** - Email integration with PHPMailer
-- **❓ FAQ Section** - Comprehensive help and support
+- PHP 8.2+ (verified on PHP 8.3.6), MySQL/MariaDB (verified on MariaDB 10.11)
+- Bootstrap, jQuery, Slick slider, Font Awesome (bundled in `vendor/`)
+- PHPMailer (bundled) for optional contact/newsletter/order email
 
-### 🔧 **Admin Panel Features**
-- **📊 Dashboard** - Sales analytics and performance metrics
-- **📦 Product Management** - Add, edit, delete products with images
-- **🏷️ Category Management** - Organize products by categories
-- **📋 Order Management** - Process and track customer orders
-- **🚚 Delivery Management** - Configure delivery areas and charges
-- **📈 Sales Reports** - Detailed sales analytics and reports
-- **👥 User Management** - Manage customer accounts
-- **🗑️ Order History** - View completed and deleted orders
-- **🔐 Role-Based Access** - Secure admin authentication
+## How to run
 
-### 🎨 **Design & UX**
-- **📱 Fully Responsive** - Mobile-first design approach
-- **🎭 Modern UI/UX** - Clean, professional interface
-- **⚡ Fast Loading** - Optimized performance
-- **🌙 Dark/Light Theme** - User preference support
-- **🔄 Real-time Updates** - Dynamic content without page refresh
+You need PHP with the `mysqli` extension and a MySQL/MariaDB server. On
+Windows the easiest route is XAMPP, which bundles both.
 
----
+### 1. Install XAMPP (one time)
 
-## 🎯 Project Overview
+Download **XAMPP 8.2.x** (PHP 8.2 + MariaDB 10.4) from
+<https://www.apachefriends.org/download.html> and install it with the default
+options. You do not need to keep it running all the time — only while using
+the store.
 
-**ZUFÉ** is a comprehensive e-commerce platform designed for modern online retail businesses. Built with PHP and MySQL, it provides a complete solution for both customers and administrators to manage an online store efficiently.
+### 2. Get the code
 
-### 🎯 **Key Highlights**
-- **Complete E-commerce Solution** - From product browsing to order fulfillment
-- **Dual Interface System** - Separate customer and admin interfaces
-- **Advanced Product Management** - Multiple variants, images, and categories
-- **Secure Authentication** - Role-based access control
-- **Mobile Responsive** - Works seamlessly across all devices
-- **Professional Design** - Modern, clean, and user-friendly interface
+```bash
+git clone https://github.com/Jawad-Ul-Bahar/E-commerce-store.git
+cd E-commerce-store
+```
 
----
+### 3. Create and import the database (one time)
 
-## 🛠️ Installation
+1. Open the **XAMPP Control Panel** and click **Start** next to **MySQL**.
+2. Open <http://localhost/phpmyadmin>, go to **Databases**, create a database
+   named **`adminpanel`** (collation `utf8mb4_general_ci`).
+3. Select `adminpanel`, open the **Import** tab, choose
+   **`database/schema.sql`** from this project, and click **Import**.
 
-### 📋 **Prerequisites**
-- **PHP 7.4+** or **PHP 8.0+**
-- **MySQL 5.7+** or **MySQL 8.0+**
-- **Apache/Nginx** web server
-- **XAMPP/WAMP** (for local development)
+   Command-line alternative (from the project folder, with MySQL running):
 
-### 🚀 **Quick Setup**
-
-1. **Clone the Repository**
    ```bash
-   git clone https://github.com/yourusername/zufe-ecommerce.git
-   cd zufe-ecommerce
+   mysql -u root -e "CREATE DATABASE IF NOT EXISTS adminpanel CHARACTER SET utf8mb4;"
+   mysql -u root adminpanel < database/schema.sql
    ```
 
-2. **Database Setup**
-   ```sql
-   -- Create database
-   CREATE DATABASE adminpanel;
-   
-   -- Import the database structure
-   -- Run the SQL files in your phpMyAdmin or MySQL client
-   ```
+The import creates all tables and seeds the starter catalogue: 3 collections,
+4 products with images, and 3 delivery areas. It contains **no user accounts
+and no default passwords**.
 
-3. **Configuration**
-   ```php
-   // Update connection.php with your database credentials
-   $con = mysqli_connect("localhost", "your_username", "your_password", "adminpanel");
-   ```
+### 4. Start the store
 
-4. **File Permissions**
-   ```bash
-   chmod 755 adminpanel3/img/
-   chmod 755 images/
-   ```
+Double-click **`run.bat`** in the project folder. It finds PHP (PATH or
+`C:\xampp\php\php.exe`), opens your browser, and serves the store at:
 
-5. **Access the Application**
-   - **Customer Site**: `http://localhost/zufe-ecommerce/`
-   - **Admin Panel**: `http://localhost/zufe-ecommerce/adminpanel3/`
+- Storefront: <http://localhost:8080>
+- Admin panel: <http://localhost:8080/adminpanel3/>
 
-### 🔧 **Advanced Configuration**
+Press **Ctrl+C** in the `run.bat` window to stop. Keep MySQL running in the
+XAMPP Control Panel while the store is open.
 
-#### **Email Setup (Contact Form)**
-```php
-// Update contact.php with your SMTP settings
-$mail->Host = 'smtp.gmail.com';
-$mail->Username = 'your-email@gmail.com';
-$mail->Password = 'your-app-password';
+Without `run.bat`, the equivalent command is:
+
+```bash
+php -S localhost:8080
 ```
 
-#### **Delivery Settings**
-- Configure delivery areas in Admin Panel → Manage Delivery
-- Set delivery charges for different areas
-- Customize delivery options
+### 5. Create your admin account
 
----
+There is no default admin login. Register a normal account from the store
+(**Register** page), then promote it once in phpMyAdmin (SQL tab, database
+`adminpanel`), using your own email:
 
-## 📱 Screenshots
-
-### 🏠 **Customer Interface**
-- **Homepage** - Modern slider with product showcases
-- **Product Catalog** - Category-based product browsing
-- **Product Details** - Detailed product information with variants
-- **Shopping Cart** - Cart management with quantity controls
-- **Checkout** - Secure order placement process
-
-### 🔧 **Admin Panel**
-- **Dashboard** - Sales analytics and key metrics
-- **Product Management** - Add/edit products with image uploads
-- **Order Management** - Process and track customer orders
-- **Category Management** - Organize products by categories
-- **Sales Reports** - Detailed analytics and reporting
-
----
-
-## 🏗️ Project Structure
-
-```
-zufe-ecommerce/
-├── 📁 adminpanel3/              # Admin panel files
-│   ├── 📁 css/                  # Admin panel styles
-│   ├── 📁 img/                  # Product images
-│   ├── 📁 js/                   # Admin panel scripts
-│   ├── 📁 vendor/               # Third-party libraries
-│   ├── 📄 index.php             # Admin dashboard
-│   ├── 📄 login.php             # Admin login
-│   ├── 📄 addpro.php            # Add products
-│   ├── 📄 viewpro.php           # View products
-│   ├── 📄 orders_details.php    # Order management
-│   └── 📄 ...                   # Other admin files
-├── 📁 css/                      # Main website styles
-├── 📁 images/                   # Website images
-├── 📁 js/                       # Website scripts
-├── 📁 vendor/                   # Third-party libraries
-├── 📄 index.php                 # Homepage
-├── 📄 product.php               # Product catalog
-├── 📄 shoping-cart.php          # Shopping cart
-├── 📄 your_orders.php           # Order history
-├── 📄 wishlist-view.php         # Wishlist
-├── 📄 login.php                 # User login
-├── 📄 register.php              # User registration
-├── 📄 contact.php               # Contact form
-├── 📄 about.php                 # About page
-├── 📄 faqs.php                  # FAQ page
-└── 📄 connection.php            # Database connection
+```sql
+UPDATE users SET role = 'admin' WHERE email = 'you@example.com';
 ```
 
----
+Then sign in at <http://localhost:8080/adminpanel3/>.
 
-## 💾 Database Schema
+### Optional configuration
 
-### 🗃️ **Core Tables**
-- **`users`** - User accounts and authentication
-- **`products`** - Product information and details
-- **`categories`** - Product categories
-- **`orders`** - Customer orders
-- **`cart`** - Shopping cart items
-- **`wishlist`** - User wishlist items
-- **`product_ratings`** - Product ratings and reviews
-- **`delivery_settings`** - Delivery area configuration
+Defaults match a standard local XAMPP install, so no configuration is needed
+locally. To override, set environment variables (see `.env.example`):
+`ZUFE_DB_HOST`, `ZUFE_DB_USER`, `ZUFE_DB_PASS`, `ZUFE_DB_NAME`,
+`ZUFE_DB_PORT`. Outgoing mail (contact form, newsletter, order emails) is
+optional and only sends when `ZUFE_SMTP_USER` and `ZUFE_SMTP_PASS` are set,
+with optional `ZUFE_SMTP_HOST`, `ZUFE_MAIL_FROM` and `ZUFE_MAIL_TO`. Never
+commit real credentials.
 
-### 🔗 **Key Relationships**
-- Users → Orders (One-to-Many)
-- Categories → Products (One-to-Many)
-- Products → Product Ratings (One-to-Many)
-- Users → Wishlist (One-to-Many)
+## Verify the assistant
 
----
+With the database imported:
 
-## 🔧 Configuration
-
-### 🗄️ **Database Configuration**
-```php
-// connection.php
-$con = mysqli_connect("localhost", "username", "password", "adminpanel");
+```bash
+php tests/chatbot_test.php
 ```
 
-### 📧 **Email Configuration**
-```php
-// contact.php - SMTP settings
-$mail->Host = 'smtp.gmail.com';
-$mail->SMTPAuth = true;
-$mail->Username = 'your-email@gmail.com';
-$mail->Password = 'your-app-password';
+This checks live price lookup, delivery charges, the returns policy, the
+catalogue listing and the honest fallback against your database.
+
+## Project structure
+
+```text
+index.php              Home page
+product.php            Shop / category / search
+product-detail.php     Product page (size, colour, ratings, add to cart)
+shoping-cart.php       Cart, delivery area, tax, order submission
+wishlist-view.php      Wishlist
+your_orders.php        Order history
+track_order.php        Order tracking
+login.php / register.php   Customer account
+about.php, contact.php, faqs.php, shipping.php, returns.php
+header.php / footer.php    Shared storefront layout
+chatbot.php            Shopping assistant endpoint (JSON)
+chatbot_lib.php        Assistant logic over live store data
+css/zufe-polish.css    Storefront polish + assistant styles
+js/zufe-assistant.js   Assistant chat widget
+connection.php         Database connection (environment-based)
+database/schema.sql    Schema + starter catalogue seed
+adminpanel3/           Admin panel (products, orders, delivery, reports)
+tests/chatbot_test.php Assistant smoke test
+run.bat                Windows one-click local run
 ```
 
-### 🚚 **Delivery Settings**
-- Configure delivery areas in Admin Panel
-- Set delivery charges per area
-- Customize delivery options
+## Honest notes and limitations
 
----
+- The starter catalogue is small (4 products, 3 delivery areas in Karachi);
+  add products and areas from the admin panel and the assistant picks them up
+  immediately.
+- Delivery charges are configured per area. Areas that are not configured
+  must be confirmed with the store team — the assistant says exactly that.
+- The assistant is rule-based retrieval over store data, not a general
+  language model; outside store topics it declines honestly.
+- Legacy account passwords are stored as plain text in `users.pass` (original
+  design). Do not reuse a real password here, and hash passwords before any
+  production deployment.
+- Email features need your own SMTP credentials in environment variables;
+  without them the store runs and mail simply does not send.
 
-## 👥 User Roles
+## Author
 
-### 👤 **Customer Role**
-- Browse products and categories
-- Add items to cart and wishlist
-- Place orders and track them
-- Rate and review products
-- Manage account settings
-
-### 🔧 **Admin Role**
-- Manage products and categories
-- Process customer orders
-- View sales reports and analytics
-- Configure delivery settings
-- Manage user accounts
-
----
-
-## 📚 API Endpoints
-
-### 🛒 **Customer Endpoints**
-- `POST /add-to-cart.php` - Add product to cart
-- `POST /wishlist.php` - Add to wishlist
-- `POST /save-product-rating.php` - Rate products
-- `GET /get-product-rating.php` - Get product ratings
-- `POST /contact.php` - Submit contact form
-
-### 🔧 **Admin Endpoints**
-- `POST /adminpanel3/addpro.php` - Add new product
-- `POST /adminpanel3/addcat.php` - Add new category
-- `GET /adminpanel3/orders_details.php` - View orders
-- `POST /adminpanel3/manage_delivery.php` - Manage delivery
-
----
-
-## 🎨 Customization
-
-### 🎨 **Styling**
-- Modify `css/main.css` for main website styles
-- Update `css/mobile-fixes.css` for mobile responsiveness
-- Customize `adminpanel3/css/` for admin panel styles
-
-### 🖼️ **Images**
-- Product images: `adminpanel3/img/`
-- Website images: `images/`
-- Icons: `images/icons/`
-
-### 🔧 **Functionality**
-- Add new features in respective PHP files
-- Modify database schema as needed
-- Update JavaScript for enhanced interactions
-
----
-
-## 🚀 Deployment
-
-### 🌐 **Production Deployment**
-
-1. **Server Requirements**
-   - PHP 7.4+ with MySQL extension
-   - MySQL 5.7+ database
-   - Apache/Nginx web server
-   - SSL certificate (recommended)
-
-2. **Deployment Steps**
-   ```bash
-   # Upload files to server
-   scp -r zufe-ecommerce/ user@server:/var/www/html/
-   
-   # Set proper permissions
-   chmod 755 adminpanel3/img/
-   chmod 755 images/
-   
-   # Configure database
-   # Update connection.php with production credentials
-   ```
-
-3. **Security Considerations**
-   - Change default admin credentials
-   - Enable HTTPS/SSL
-   - Regular database backups
-   - Update PHP and MySQL regularly
-
----
-
-## 🤝 Contributing
-
-We welcome contributions! Please follow these steps:
-
-1. **Fork the repository**
-2. **Create a feature branch** (`git checkout -b feature/AmazingFeature`)
-3. **Commit your changes** (`git commit -m 'Add some AmazingFeature'`)
-4. **Push to the branch** (`git push origin feature/AmazingFeature`)
-5. **Open a Pull Request**
-
-### 📝 **Contribution Guidelines**
-- Follow PSR-12 coding standards
-- Add comments for complex logic
-- Test your changes thoroughly
-- Update documentation as needed
-
----
-
-## 📄 License
-
-This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) file for details.
-
----
-
-## 🙏 Acknowledgments
-
-- **Bootstrap** - For the responsive framework
-- **Font Awesome** - For the beautiful icons
-- **Slick Slider** - For the image carousel
-- **PHPMailer** - For email functionality
-- **jQuery** - For enhanced JavaScript interactions
-
----
-
-## 📞 Support
-
-For support, email jawadulbahar@gmail.com or create an issue in this repository.
-
----
-
-<div align="center">
-
-**⭐ Star this repository if you found it helpful!**
-
-Made with ❤️ by [Jawad Ul Bahar]
-
-</div>
+Jawad Ul Bahar — [GitHub](https://github.com/Jawad-Ul-Bahar)

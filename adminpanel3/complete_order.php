@@ -40,14 +40,14 @@ if (isset($_POST['update_tracking'])) {
 
         try {
             $mail->isSMTP();
-            $mail->Host       = 'smtp.gmail.com';
+            $mail->Host       = getenv('ZUFE_SMTP_HOST') ?: 'smtp.gmail.com';
             $mail->SMTPAuth   = true;
-            $mail->Username   = 'jawadulbahar@gmail.com'; // Your Gmail
-            $mail->Password   = 'delwgxougwyvdpzi'; // App password
+            $mail->Username   = getenv('ZUFE_SMTP_USER') ?: ''; // Your Gmail
+            $mail->Password   = getenv('ZUFE_SMTP_PASS') ?: ''; // App password
             $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
             $mail->Port       = 587;
 
-            $mail->setFrom('jawadulbahar@gmail.com', 'ZUFÉ');
+            $mail->setFrom(getenv('ZUFE_MAIL_FROM') ?: (getenv('ZUFE_SMTP_USER') ?: 'no-reply@example.com'), 'ZUFÉ');
             $mail->addAddress($to, $order['uname']);
 
             $mail->isHTML(true);

@@ -11,7 +11,7 @@ include("query.php")
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <link rel="icon" type="image/png" href="images/icons/zufelogo-removebg-preview.png"/>
 
-    <title>Zufe Register</title>
+    <title>Create Account — ZUFÉ</title>
 
     <!-- Fonts & Icons -->
     <link href="adminpanel3/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">

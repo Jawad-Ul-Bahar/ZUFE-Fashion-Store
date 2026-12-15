@@ -13,15 +13,15 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['subscribe_email'])) {
         $mail = new PHPMailer(true);
         try {
             $mail->isSMTP();
-            $mail->Host       = 'smtp.gmail.com';
+            $mail->Host       = getenv('ZUFE_SMTP_HOST') ?: 'smtp.gmail.com';
             $mail->SMTPAuth   = true;
-            $mail->Username   = 'jawadulbahar@gmail.com';
-            $mail->Password   = 'delwgxougwyvdpzi';
+            $mail->Username   = getenv('ZUFE_SMTP_USER') ?: '';
+            $mail->Password   = getenv('ZUFE_SMTP_PASS') ?: '';
             $mail->SMTPSecure = 'tls';
             $mail->Port       = 587;
 
-            $mail->setFrom('jawadulbahar@gmail.com', 'Zufe Website');
-            $mail->addAddress('jawadulbahar@gmail.com');
+            $mail->setFrom(getenv('ZUFE_MAIL_FROM') ?: (getenv('ZUFE_SMTP_USER') ?: 'no-reply@example.com'), 'Zufe Website');
+            $mail->addAddress(getenv('ZUFE_MAIL_TO') ?: (getenv('ZUFE_SMTP_USER') ?: 'no-reply@example.com'));
 
             $mail->isHTML(true);
             $mail->Subject = 'New Newsletter Subscription';

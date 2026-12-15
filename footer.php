@@ -91,3 +91,7 @@
         </div>
     </div>
 </footer>
+
+<!-- ZUFÉ polish + shopping assistant -->
+<link rel="stylesheet" href="css/zufe-polish.css">
+<script src="js/zufe-assistant.js" defer></script>

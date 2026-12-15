@@ -7,7 +7,7 @@ include('query.php');
 <html lang="en">
 
 <head>
-    <title>Product Detail</title>
+    <title>Product — ZUFÉ</title>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 

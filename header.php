@@ -187,7 +187,7 @@ body {
         <div class="limiter-menu-desktop">
             <!-- Logo desktop -->
             <a href="index.php" class="logo">
-                <img src="images/icons/zufelogo-removebg-preview.png" alt="Logo" style="height: 130px;">
+                <img src="images/icons/zufelogo-removebg-preview.png" alt="ZUFÉ" style="height: 130px;">
             </a>
 
             <!-- Navigation menu -->
@@ -266,7 +266,7 @@ body {
     <div class="wrap-header-mobile">
         <!-- Logo mobile -->
         <div class="logo-mobile">
-            <a href="index.php"><img src="images/icons/zufelogo-removebg-preview.png" alt="IMG-LOGO"></a>
+            <a href="index.php"><img src="images/icons/zufelogo-removebg-preview.png" alt="ZUFÉ"></a>
         </div>
 
         <!-- Icons mobile -->

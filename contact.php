@@ -19,17 +19,17 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['email'], $_POST['msg']
     try {
         // SMTP configuration
         $mail->isSMTP();
-        $mail->Host       = 'smtp.gmail.com';
+        $mail->Host       = getenv('ZUFE_SMTP_HOST') ?: 'smtp.gmail.com';
         $mail->SMTPAuth   = true;
-        $mail->Username   = 'jawadulbahar@gmail.com';
-        $mail->Password   = 'delwgxougwyvdpzi';
+        $mail->Username   = getenv('ZUFE_SMTP_USER') ?: '';
+        $mail->Password   = getenv('ZUFE_SMTP_PASS') ?: '';
         $mail->SMTPSecure = 'tls';
         $mail->Port       = 587;
 
         // Set sender and recipient
-        $mail->setFrom('jawadulbahar@gmail.com', 'Website Visitor');
+        $mail->setFrom(getenv('ZUFE_MAIL_FROM') ?: (getenv('ZUFE_SMTP_USER') ?: 'no-reply@example.com'), 'Website Visitor');
         $mail->addReplyTo($_POST['email']);
-        $mail->addAddress('jawadulbahar@gmail.com');
+        $mail->addAddress(getenv('ZUFE_MAIL_TO') ?: (getenv('ZUFE_SMTP_USER') ?: 'no-reply@example.com'));
 
         // Email content
         $mail->isHTML(true);
@@ -49,7 +49,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['email'], $_POST['msg']
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>Contact</title>
+    <title>Contact ZUFÉ</title>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="icon" type="image/png" href="images/icons/zufelogo-removebg-preview.png"/>

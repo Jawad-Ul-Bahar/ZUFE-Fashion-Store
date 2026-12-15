@@ -5,6 +5,9 @@ include("query.php");
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
+if (!isset($_SESSION['cart']) || !is_array($_SESSION['cart'])) {
+    $_SESSION['cart'] = [];
+}
 
 // ✅ If user updated dropdowns (color/size/gender)
 if (isset($_POST['update_options'])) {
@@ -151,7 +154,7 @@ if (isset($_POST['checkout'])) {
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>Shopping Cart</title>
+    <title>Your Cart — ZUFÉ</title>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="icon" type="image/png" href="images/icons/zufelogo-removebg-preview.png"/>

@@ -11,7 +11,7 @@ include("query.php");
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>Zufe Admin Login</title>
+    <title>Login — ZUFÉ</title>
 
     <!-- Fonts and Styles -->
     <link rel="icon" type="image/png" href="images/icons/zufelogo-removebg-preview.png"/>

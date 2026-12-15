@@ -16,6 +16,8 @@ if (isset($_POST['btnn_login'])) {
 
     if ($row) {
         $_SESSION['userid']   = $row['id'];
+        $_SESSION['user_id']  = $row['id'];
+        $_SESSION['uid']      = $row['id'];
         $_SESSION['username'] = $row['fname'];
         $_SESSION['userLname'] = $row['lname'];
         echo "<script>location.assign('index.php')</script>";

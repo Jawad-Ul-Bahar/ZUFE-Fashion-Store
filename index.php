@@ -44,7 +44,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['product_name'], $_POST
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>Home</title>
+    <title>ZUFÉ — Fashion Store</title>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     

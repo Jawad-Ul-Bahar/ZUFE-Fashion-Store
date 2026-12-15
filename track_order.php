@@ -113,7 +113,7 @@ $trackingResult .= "</div></div>"; // Close card-body and card
             <div class='alert alert-warning mt-4'>
                 <strong>Note:</strong> You have cancelled your order yourself. Cancelled orders cannot be tracked.<br>
                 For support, contact us:<br>
-                <strong>Email:</strong> jawadalbahar@gmail.com<br>
+                <strong>Email:</strong> <a href='contact.php'>Message the ZUFÉ team</a><br>
                 <strong>Phone:</strong> +92-3021357103
             </div>";
         } else {
@@ -129,7 +129,7 @@ $trackingResult .= "</div></div>"; // Close card-body and card
                     <p>Hello <strong>{$order['uname']}</strong>,</p>
                     <p>We regret to inform you that your order <strong>{$track_no}</strong> has been cancelled by our team due to unforeseen circumstances.</p>
                     <p>If you have any questions, feel free to reach out:</p>
-                    <p><strong>Email:</strong> jawadalbahar@gmail.com<br>
+                    <p><strong>Email:</strong> <a href='contact.php'>Message the ZUFÉ team</a><br>
                     <strong>Phone:</strong> +92-3021357103</p>
                     <p>Thank you,<br>Support Team</p>
                 </div>";
@@ -148,7 +148,7 @@ $trackingResult .= "</div></div>"; // Close card-body and card
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>Track Order</title>
+    <title>Track Your Order — ZUFÉ</title>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 

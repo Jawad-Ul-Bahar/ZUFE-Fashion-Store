@@ -23,7 +23,7 @@ $q = mysqli_query($con, "
 <!DOCTYPE html>
 <html>
 <head>
-    <title>My Wishlist</title>
+    <title>My Wishlist — ZUFÉ</title>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="icon" type="image/png" href="images/icons/zufelogo-removebg-preview.png"/>

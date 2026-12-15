@@ -1,0 +1,12 @@
+# Local configuration and secrets
+.env
+*.local.php
+
+# Runtime / OS noise
+*.log
+.DS_Store
+Thumbs.db
+
+# Editor folders
+.vscode/
+.idea/
